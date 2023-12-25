@@ -81,9 +81,17 @@ Weapon Registry is a registry of all weapons within Veilstrike.
 You can find it at ``res://assets/WeaponRegistry.json``.
 
 # Mod Registry
-With VeilstrikeModManager you can modify it by cloning your registry & adding your new registry with GDScript.
+With VeilstrikeModManager you can modify it by cloning your registry & adding your new registry with the VeilstrikeGDScriptSDK.
 
 ```GDScript
 func _initialize(scene_tree: SceneTree) -> void:
 	replace_resource_at("res://assets/WeaponRegistry.json", load_resource("mod://WeaponRegistry.json"))
+```
+
+You can also use the VeilstrikeLuaSDK which is packaged by default with Operation Veilstrike.
+
+```lua
+VeilstrikeLuaSDK.on_init(function(scene_tree)
+	VeilstrikeLuaSDK.replace_resource_at("res://assets/WeaponRegistry.json", "mod://WeaponRegistry.json")
+end)
 ```
